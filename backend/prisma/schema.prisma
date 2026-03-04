@@ -1,0 +1,44 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum CompanyStatus {
+    DRAFT
+    COMPLETED
+}
+
+model Company {
+    id                   String        @id @default(uuid())
+    name                 String
+    numberOfShareholders Int
+    totalCapital         Decimal       @db.Decimal(15, 2)
+    status               CompanyStatus @default(DRAFT)
+    createdAt            DateTime      @default(now())
+    updatedAt            DateTime      @updatedAt
+
+    shareholders Shareholder[]
+
+    @@index([status])
+    @@index([createdAt])
+}
+
+model Shareholder {
+    id          String   @id @default(uuid())
+    companyId   String
+    firstName   String
+    lastName    String
+    nationality String
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+    @@index([companyId])
+}
