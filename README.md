@@ -1,18 +1,20 @@
-# Company Incorporation Platform
+# IncorpEase
 
-A comprehensive, full-stack application designed to manage company incorporations, shareholder tracking, and digital administrative workflows. 
+A full-stack platform for managing company incorporations, shareholder records, and digital administrative workflows — with a modern React frontend, an Express REST API, and a PostgreSQL database, all orchestrated via Docker.
+
+---
 
 ## Table of Contents
+
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Project Architecture](#project-architecture)
 - [Prerequisites](#prerequisites)
-- [Getting Started (Docker)](#getting-started-docker---recommended)
-- [Manual Setup (Local Development)](#manual-setup-local-development)
+- [Getting Started with Docker](#getting-started-with-docker)
+- [Manual Local Setup](#manual-local-setup)
 - [Environment Variables](#environment-variables)
 
 ---
-
 ## Features
 
 - **Company and Shareholder Management**: Users can seamlessly add and manage new companies and their respective shareholders.
@@ -27,158 +29,170 @@ A comprehensive, full-stack application designed to manage company incorporation
 ## Tech Stack
 
 ### Frontend
-- **Framework**: React 19
-- **Language**: TypeScript
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS 4
-- **State Management & Fetching**: React Query
+| Layer | Technology |
+|---|---|
+| Framework | React 19 |
+| Language | TypeScript |
+| Build Tool | Vite |
+| Styling | Tailwind CSS 4 |
+| State & Data Fetching | React Query |
 
 ### Backend
-- **Runtime**: Node.js
-- **Framework**: Express.js
-- **Language**: TypeScript
-- **ORM**: Prisma
-- **Database**: PostgreSQL 16
+| Layer | Technology |
+|---|---|
+| Runtime | Node.js |
+| Framework | Express.js |
+| Language | TypeScript |
+| ORM | Prisma |
+| Database | PostgreSQL 16 |
 
 ### DevOps
-- **Containerization**: Docker and Docker Compose
-- **Package Manager**: pnpm
+| Tool | Purpose |
+|---|---|
+| Docker & Docker Compose | Containerization and orchestration |
+| pnpm | Package management |
 
 ---
 
 ## Project Architecture
 
-```text
+```
 company-incorporation-website/
-├── backend/                  # Express REST API, Prisma schema, server logic
-├── frontend/                 # React SPA, UI components, pages
-├── docker-compose.yml        # Multi-container orchestration (Local/Production)
-├── .env.example              # Root environment variables template
-└── README.md                 # Project documentation
+├── backend/              # Express REST API, Prisma schema, server logic
+├── frontend/             # React SPA, UI components, pages
+├── docker-compose.yml    # Multi-container orchestration
+├── .env.example          # Root environment variable template
+└── README.md
 ```
 
 ---
 
 ## Prerequisites
 
-Before setting up the project, ensure you have the following installed on your machine:
+Ensure the following are installed before getting started:
 
-1. **Node.js** (v20+ recommended)
-2. **pnpm** (v10+)
-3. **Docker Desktop** (if using Docker)
-4. **Git**
-
----
-
-## Getting Started (Docker) - Recommended
-
-The easiest way to get the entire project running is via Docker Compose. This runs your database, backend, and frontend inside isolated containers.
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/anilstha1/company-incorporation-website.git
-   cd company-incorporation-website
-   ```
-
-2. **Prepare Environment Variables:**
-   Create an `.env` file at the root of the project.
-   ```bash
-   cp .env.example .env
-   ```
-
-3. **Spin up the application:**
-   ```bash
-   docker-compose up -d --build
-   ```
-
-4. **Access the Application:**
-   - **Frontend**: http://localhost:3000
-   - **Backend**: http://localhost:8000
-   - **Backend API Docs (Swagger)**: http://localhost:8000/api-docs
-
-5. **Stop the Application:**
-   ```bash
-   docker-compose down
-   ```
+- **Node.js** v20 or later
+- **pnpm** v10 or later
+- **Docker Desktop** (required for the Docker setup)
+- **Git**
 
 ---
 
-## Manual Setup (Local Development)
+## Getting Started with Docker
 
-If you prefer to run services locally on your machine for development purposes, follow these steps.
+Running the full stack via Docker Compose is the recommended approach. It spins up the database, backend, and frontend in isolated containers with a single command.
 
-### Database Setup
-You will need a running PostgreSQL instance. The easiest way is to use Docker for just the database:
+**1. Clone the repository**
+
 ```bash
-docker run --name company_incorporation_db -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=company_incorporation -p 5433:5432 -d postgres:16-alpine
+git clone https://github.com/anilstha1/company-incorporation-website.git
+cd company-incorporation-website
 ```
 
-### Backend Setup
-1. **Navigate to the backend directory**:
-   ```bash
-   cd backend
-   ```
-2. **Install dependencies**:
-   ```bash
-   pnpm install
-   ```
-3. **Set up Environment Variables**: 
-   ```bash
-   cp .env.example .env
-   ```
-4. **Initialize Database** (Migrations and Prisma Client):
-   ```bash
-   pnpm prisma:migrate
-   pnpm prisma:generate
-   ```
-5. **Start Development Server**:
-   ```bash
-   pnpm dev
-   ```
-   *(Backend will be available at http://localhost:8000)*
+**2. Configure environment variables**
 
-### Frontend Setup
-1. **Navigate to the frontend directory**:
-   ```bash
-   cd frontend
-   ```
-2. **Install dependencies**:
-   ```bash
-   pnpm install
-   ```
-3. **Set up Environment Variables**: 
-   ```bash
-   cp .env.example .env
-   ```
-4. **Start Vite Development Server**:
-   ```bash
-   pnpm dev
-   ```
-   *(Frontend will be available at http://localhost:5173)*
+```bash
+cp .env.example .env
+```
+
+Open `.env` and fill in any values you want to override. The defaults are sufficient for local development.
+
+**3. Start the application**
+
+```bash
+docker-compose up -d --build
+```
+
+**4. Open in your browser**
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend API | http://localhost:8000 |
+| Swagger Docs | http://localhost:8000/api-docs |
+
+**5. Stop the application**
+
+```bash
+docker-compose down
+```
+
+---
+
+## Manual Local Setup
+
+Use this approach if you prefer running services directly on your machine without Docker.
+
+### Step 1 — Start the Database
+
+The simplest way to get a PostgreSQL instance running locally is with Docker:
+
+```bash
+docker run --name company_incorporation_db \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=company_incorporation \
+  -p 5433:5432 \
+  -d postgres:16-alpine
+```
+
+### Step 2 — Set Up the Backend
+
+```bash
+cd backend
+pnpm install
+cp .env.example .env
+pnpm prisma:migrate
+pnpm prisma:generate
+pnpm dev
+```
+
+The backend will be available at `http://localhost:8000`.
+
+### Step 3 — Set Up the Frontend
+
+Open a new terminal:
+
+```bash
+cd frontend
+pnpm install
+cp .env.example .env
+pnpm dev
+```
+
+The frontend will be available at `http://localhost:5173`.
 
 ---
 
 ## Environment Variables
 
-### Root Variables (`/.env`)
-Used for Docker Compose:
-- `POSTGRES_USER`: Database User (Default: `postgres`)
-- `POSTGRES_PASSWORD`: Database Password (Default: `postgres`)
-- `POSTGRES_DB`: Database Name (Default: `company_incorporation`)
-- `BACKEND_PORT`: Exposes backend to your host (Default: `8000`)
-- `FRONTEND_PORT`: Exposes frontend to your host (Default: `3000`)
-- `JWT_SECRET`: Secret string for signing auth tokens
-- `JWT_EXPIRES_IN`: Token expiration time (Default: `24h`)
-- `ADMIN_EMAIL`: Email for the initial admin user (Default: `admin@example.com`)
-- `ADMIN_PASSWORD`: Password for the initial admin user (Default: `admin123`)
+### Root (`/.env`) — used by Docker Compose
 
-### Backend Local Variables (`/backend/.env`)
-- `PORT`: Backend runtime port inside manual setup (Default: `3000`)
-- `DATABASE_URL`: Connection string
-- `ADMIN_EMAIL`: Email for the initial admin user
-- `ADMIN_PASSWORD`: Password for the initial admin user
-- `JWT_SECRET`: Secret string for signing auth tokens
-- `JWT_EXPIRES_IN`: Token expiration time
+| Variable | Default | Description |
+|---|---|---|
+| `POSTGRES_USER` | `postgres` | Database user |
+| `POSTGRES_PASSWORD` | `postgres` | Database password |
+| `POSTGRES_DB` | `company_incorporation` | Database name |
+| `BACKEND_PORT` | `8000` | Host port for the backend container |
+| `FRONTEND_PORT` | `3000` | Host port for the frontend container |
+| `JWT_SECRET` | — | Secret string used to sign auth tokens |
+| `JWT_EXPIRES_IN` | `24h` | Token expiration duration |
+| `ADMIN_EMAIL` | `admin@example.com` | Initial admin user email |
+| `ADMIN_PASSWORD` | `admin123` | Initial admin user password |
 
-### Frontend Local Variables (`/frontend/.env`)
-- `VITE_API_BASE_URL`: Base target URL for frontend requests (Example: `http://localhost:8000/api`)
+### Backend (`/backend/.env`) — used for manual local setup
+
+| Variable | Default | Description |
+|---|---|---|
+| `PORT` | `3000` | Port the backend listens on |
+| `DATABASE_URL` | — | PostgreSQL connection string |
+| `JWT_SECRET` | — | Secret string used to sign auth tokens |
+| `JWT_EXPIRES_IN` | — | Token expiration duration |
+| `ADMIN_EMAIL` | — | Initial admin user email |
+| `ADMIN_PASSWORD` | — | Initial admin user password |
+
+### Frontend (`/frontend/.env`) — used for manual local setup
+
+| Variable | Example | Description |
+|---|---|---|
+| `VITE_API_BASE_URL` | `http://localhost:8000/api` | Base URL for API requests |
